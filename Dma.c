@@ -102,9 +102,9 @@ typedef void (*dma_IsrHandler_t)( void );
 /** \brief Structure type used for storing Interrupt Status Routine (ISR) callback's */
 typedef struct
 {
-    dma_IsrCallback TransferCompleteCallback; /**< Transfer complete callback */
-    dma_IsrCallback HalfTransferCallback;     /**< Half transfer callback     */
-    dma_IsrCallback TransferErrorCallback;    /**< Transfer error callback    */
+    dma_IsrCallback_t TransferCompleteCallback; /**< Transfer complete callback */
+    dma_IsrCallback_t HalfTransferCallback;     /**< Half transfer callback     */
+    dma_IsrCallback_t TransferErrorCallback;    /**< Transfer error callback    */
 }   dma_IsrCallbacks_t;
 
 /** \brief Structure type used for storing channels configuration */
@@ -320,11 +320,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_ClockActive( RCC_PERIPH_DMAMUX1 );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         /*-------------------- DMA configuration section ---------------------*/
@@ -333,11 +341,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_PeripheralRequest( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->PeripheralReqId );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_TransferMode( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->TransferMode );
@@ -345,11 +361,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_Direction( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->Direction );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_Priority( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->Priority );
@@ -357,11 +381,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_PeriphAddrIncrement( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->PeriphAddrIncrement );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_MemoryAddrIncrement( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->MemoryAddrIncrement );
@@ -369,11 +401,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_PeriphTransferSize( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->PeriphTransferSize );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_MemoryTransferSize( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->MemoryTransferSize );
@@ -381,11 +421,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_PeriphAddr( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->PeriphAddress );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_MemoryAddr( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->MemoryAddress );
@@ -393,11 +441,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_DataCount( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->DataCount );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_TransferCompleteIsrHandler( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->TransferCompleteCallback );
@@ -405,11 +461,19 @@ dma_RequestState_t Dma_Init( dma_ConfigStruct_t * const dmaConfig )
         {
             return ( retState );
         }
+        else
+        {
+            /* No action required */
+        }
 
         retState = Dma_Set_HalfTransferIsrHandler( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->HalfTransferCallback );
         if( DMA_REQUEST_OK != retState )
         {
             return ( retState );
+        }
+        else
+        {
+            /* No action required */
         }
 
         retState = Dma_Set_TransferErrorIsrHandler( dmaConfig->DmaPeriphId, dmaConfig->DmaChannel, dmaConfig->TransferErrorCallback );
@@ -480,16 +544,18 @@ dma_RequestState_t Dma_Set_TransferActive( dma_PeriphId_t dmaBus, dma_ChannelId_
                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
             flagValue = Dma_Get_Flags( dmaBus, dmaChannel );
 
+            const uint32_t dataLength = LL_DMA_GetDataLength( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                              dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
             if( 0u != ( DMA_FLAG_TE & flagValue ) )
             {
                 /* Channel was disabled by hardware due to transfer error */
                 retState = DMA_REQUEST_ERROR;
                 break;
             }
-            else if( ( 0u != regValue                     ) ||
-                     ( 0u != ( DMA_FLAG_TC & flagValue )  ) ||
-                     ( 0u == LL_DMA_GetDataLength( dma_PeriphConf[ dmaBus ].DmaReg,
-                                                   dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) ) )
+            else if( ( 0u != regValue                    ) ||
+                     ( 0u != ( DMA_FLAG_TC & flagValue ) ) ||
+                     ( 0u == dataLength                  )    )
             {
                 /* Channel is running or the transfer has already completed */
                 retState = DMA_REQUEST_OK;
@@ -693,8 +759,10 @@ dma_RequestState_t Dma_Set_Direction( dma_PeriphId_t dmaBus, dma_ChannelId_t dma
           ( DMA_DIR_MEMORY_TO_PERIPH == direction ) ||
           ( DMA_DIR_MEMORY_TO_MEMORY == direction )    ) )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -786,8 +854,10 @@ dma_RequestState_t Dma_Set_TransferMode( dma_PeriphId_t dmaBus, dma_ChannelId_t 
         ( ( DMA_TRANSFER_MODE_NORMAL   == transferMode ) ||
           ( DMA_TRANSFER_MODE_CIRCULAR == transferMode )    ) )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -878,8 +948,10 @@ dma_RequestState_t Dma_Set_PeriphAddr( dma_PeriphId_t dmaBus, dma_ChannelId_t dm
     if( ( DMA_PERIPH_CNT  > dmaBus     ) &&
         ( DMA_CHANNEL_CNT > dmaChannel )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -966,8 +1038,10 @@ dma_RequestState_t Dma_Set_MemoryAddr( dma_PeriphId_t dmaBus, dma_ChannelId_t dm
     if( ( DMA_PERIPH_CNT  > dmaBus     ) &&
         ( DMA_CHANNEL_CNT > dmaChannel )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1055,8 +1129,10 @@ dma_RequestState_t Dma_Set_PeriphAddrIncrement( dma_PeriphId_t dmaBus, dma_Chann
         ( ( DMA_PERIPH_ADDR_INCREMENT == periphAddrInc ) ||
           ( DMA_PERIPH_ADDR_STATIC    == periphAddrInc )    ) )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1144,8 +1220,10 @@ dma_RequestState_t Dma_Set_MemoryAddrIncrement( dma_PeriphId_t dmaBus, dma_Chann
         ( ( DMA_MEMORY_ADDR_INCREMENT == memoryAddrInc ) ||
           ( DMA_MEMORY_ADDR_STATIC    == memoryAddrInc )    ) )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1233,8 +1311,10 @@ dma_RequestState_t Dma_Set_PeriphTransferSize( dma_PeriphId_t dmaBus, dma_Channe
         ( DMA_CHANNEL_CNT       > dmaChannel         ) &&
         ( DMA_TRANSFER_SIZE_CNT > periphTransferSize )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1353,8 +1433,10 @@ dma_RequestState_t Dma_Set_MemoryTransferSize( dma_PeriphId_t dmaBus, dma_Channe
         ( DMA_CHANNEL_CNT       > dmaChannel         ) &&
         ( DMA_TRANSFER_SIZE_CNT > memoryTransferSize )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1469,8 +1551,10 @@ dma_RequestState_t Dma_Set_DataCount( dma_PeriphId_t dmaBus, dma_ChannelId_t dma
         ( DMA_CHANNEL_CNT     > dmaChannel ) &&
         ( DMA_DATA_COUNT_MAX >= dataCount  )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1557,8 +1641,10 @@ dma_RequestState_t Dma_Set_PeripheralRequest( dma_PeriphId_t dmaBus, dma_Channel
         ( DMA_CHANNEL_CNT  > dmaChannel          ) &&
         ( DMA_REQ_ID_MAX  >= (uint32_t)requestId )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                           dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -1644,8 +1730,10 @@ dma_RequestState_t Dma_Set_Priority( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaC
         ( DMA_CHANNEL_CNT  > dmaChannel ) &&
         ( DMA_PRIORITY_CNT > priority   )    )
     {
-        if( 0u != LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
-                                          dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) )
+        const uint32_t channelEnabled = LL_DMA_IsEnabledChannel( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                                 dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
+        if( 0u != channelEnabled )
         {
             /* Configuration is write protected while the channel is enabled */
             retState = DMA_REQUEST_ERROR;
@@ -2107,7 +2195,7 @@ dma_RequestState_t Dma_Set_TransferErrorIrqInactive( dma_PeriphId_t dmaBus, dma_
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2136,7 +2224,7 @@ dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dm
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2166,7 +2254,7 @@ dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dm
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2195,7 +2283,7 @@ dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_Ch
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2225,7 +2313,7 @@ dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_Ch
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2254,7 +2342,7 @@ dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_C
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2330,13 +2418,18 @@ static dma_RequestState_t Dma_Set_ClockActive( rcc_PeriphId_t rccPeriphId )
         /* No clock activation needed */
         retState = DMA_REQUEST_OK;
     }
-    else if( RCC_REQUEST_OK == Rcc_Set_PeriphActive( rccPeriphId ) )
-    {
-        retState = DMA_REQUEST_OK;
-    }
     else
     {
-        retState = DMA_REQUEST_ERROR;
+        rccRequestState = Rcc_Set_PeriphActive( rccPeriphId );
+
+        if( RCC_REQUEST_OK == rccRequestState )
+        {
+            retState = DMA_REQUEST_OK;
+        }
+        else
+        {
+            retState = DMA_REQUEST_ERROR;
+        }
     }
 
     return ( retState );
@@ -2359,9 +2452,11 @@ static void Dma_GlobalIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChan
 {
     uint32_t flagStatus = Dma_Get_Flags( dmaBus, dmaChannel );
 
+    const uint32_t htEnabled = LL_DMA_IsEnabledIT_HT( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                      dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
+
     if( ( 0u != ( DMA_FLAG_HT & flagStatus ) ) &&
-        ( 0u != LL_DMA_IsEnabledIT_HT( dma_PeriphConf[ dmaBus ].DmaReg,
-                                       dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) ) )
+        ( 0u != htEnabled                    )    )
     {
         Dma_Clear_Flags( dmaBus, dmaChannel, DMA_FLAG_HT );
 
@@ -2374,10 +2469,16 @@ static void Dma_GlobalIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChan
             /* Interrupt callback is not configured */
         }
     }
+    else
+    {
+        /* No action required */
+    }
+
+    const uint32_t tcEnabled = LL_DMA_IsEnabledIT_TC( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                      dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
 
     if( ( 0u != ( DMA_FLAG_TC & flagStatus ) ) &&
-        ( 0u != LL_DMA_IsEnabledIT_TC( dma_PeriphConf[ dmaBus ].DmaReg,
-                                       dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) ) )
+        ( 0u != tcEnabled                    )    )
     {
         Dma_Clear_Flags( dmaBus, dmaChannel, DMA_FLAG_TC );
 
@@ -2390,10 +2491,16 @@ static void Dma_GlobalIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChan
             /* Interrupt callback is not configured */
         }
     }
+    else
+    {
+        /* No action required */
+    }
+
+    const uint32_t teEnabled = LL_DMA_IsEnabledIT_TE( dma_PeriphConf[ dmaBus ].DmaReg,
+                                                      dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg );
 
     if( ( 0u != ( DMA_FLAG_TE & flagStatus ) ) &&
-        ( 0u != LL_DMA_IsEnabledIT_TE( dma_PeriphConf[ dmaBus ].DmaReg,
-                                       dma_PeriphConf[ dmaBus ].ChannelsConfig[ dmaChannel ].ChannelReg ) ) )
+        ( 0u != teEnabled                    )    )
     {
         Dma_Clear_Flags( dmaBus, dmaChannel, DMA_FLAG_TE );
 
@@ -2405,6 +2512,10 @@ static void Dma_GlobalIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChan
         {
             /* Interrupt callback is not configured */
         }
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
