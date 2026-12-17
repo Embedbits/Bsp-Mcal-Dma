@@ -60,7 +60,7 @@ static DMA_Stream_TypeDef * const utDma_StreamRegLut[ DMA_PERIPH_CNT ][ DMA_STRE
 };
 
 /** Interrupt handler of the stream registered to NVIC mock */
-static nvic_IsrCallback_t utDma_CapturedIsr = NULL;
+static nvic_IsrCallback_t utDma_CapturedIsr = DMA_NULL_PTR;
 
 /** Count of executed callbacks (sequence counter) */
 static uint32_t utDma_CallbackCnt = 0u;
@@ -80,7 +80,7 @@ void setUp( void )
 {
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Reset() );
 
-    utDma_CapturedIsr         = NULL;
+    utDma_CapturedIsr         = DMA_NULL_PTR;
     utDma_CallbackCnt         = 0u;
     utDma_TransferCompleteSeq = 0u;
     utDma_HalfTransferSeq     = 0u;
@@ -158,7 +158,7 @@ void Ut_Dma_Get_DefaultConfig_FillsDefaults( void )
  */
 void Ut_Dma_Get_DefaultConfig_NullPointer_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_DefaultConfig( DMA_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
@@ -179,7 +179,7 @@ void Ut_Dma_Get_DefaultConfig_NullPointer_ReturnsError( void )
 void Ut_Dma_Init_ClockInactive_ActivatesClockAndConfiguresStream( void )
 {
     dma_ConfigStruct_t dmaConfig;
-    dma_IsrCallback    callback = NULL;
+    dma_IsrCallback_t  callback = DMA_NULL_PTR;
 
     (void)Dma_Get_DefaultConfig( &dmaConfig );
     dmaConfig.DmaPeriphId              = DMA_PERIPH_2;
@@ -349,7 +349,7 @@ void Ut_Dma_Init_RccStateError_ReturnsError( void )
 
     (void)Dma_Get_DefaultConfig( &dmaConfig );
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_DMA1, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_DMA1, DMA_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
 
     TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Init( &dmaConfig ) );
@@ -370,7 +370,7 @@ void Ut_Dma_Init_RccActivationError_ReturnsError( void )
     (void)Dma_Get_DefaultConfig( &dmaConfig );
     dmaConfig.PeriphAddress = TEST_DMA_PERIPH_ADDR;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_DMA1, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_DMA1, DMA_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &clockState );
     Rcc_Set_PeriphActive_ExpectAndReturn( RCC_PERIPH_DMA1, RCC_REQUEST_ERROR );
@@ -390,7 +390,7 @@ void Ut_Dma_Init_InvalidConfig_ReturnsErrorWithoutRccAccess( void )
 {
     dma_ConfigStruct_t dmaConfig;
 
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Init( NULL ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Init( DMA_NULL_PTR ) );
 
     (void)Dma_Get_DefaultConfig( &dmaConfig );
     dmaConfig.DmaPeriphId = DMA_PERIPH_CNT;
@@ -842,7 +842,7 @@ void Ut_Dma_InvalidIdentifiers_ReturnError( void )
     dma_DataCount_t     dataCount   = 0u;
     dma_PeriphReqId_t   requestId   = DMA_REQ_CHANNEL_0;
     dma_Priority_t      priority    = DMA_PRIORITY_LOW;
-    dma_IsrCallback     callback    = NULL;
+    dma_IsrCallback_t   callback    = DMA_NULL_PTR;
 
     for( uint32_t idx = 0u; 2u > idx; idx++ )
     {
@@ -914,22 +914,22 @@ void Ut_Dma_InvalidIdentifiers_ReturnError( void )
  */
 void Ut_Dma_Getters_NullPointer_ReturnError( void )
 {
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferState( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_ChannelState( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_Direction( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferMode( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphAddr( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryAddr( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphAddrIncrement( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryAddrIncrement( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphTransferSize( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryTransferSize( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_DataCount( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeripheralRequest( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_Priority( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_HalfTransferIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
-    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferErrorIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, NULL ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferState( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_ChannelState( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_Direction( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferMode( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphAddr( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryAddr( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphAddrIncrement( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryAddrIncrement( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeriphTransferSize( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_MemoryTransferSize( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_DataCount( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_PeripheralRequest( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_Priority( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_HalfTransferIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_ERROR, Dma_Get_TransferErrorIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR ) );
 }
 
 /* ============================== INTERRUPTS ================================ */
@@ -956,7 +956,7 @@ void Ut_Dma_Set_InterruptActive_RegistersHandlerAndEnablesIrq( void )
  */
 void Ut_Dma_Set_InterruptActive_NvicError_ReturnsError( void )
 {
-    Nvic_Set_PeriphIrq_Handler_ExpectAndReturn( NVIC_PERIPH_IRQ_DMA1_STREAM7, NULL, NVIC_REQUEST_OK );
+    Nvic_Set_PeriphIrq_Handler_ExpectAndReturn( NVIC_PERIPH_IRQ_DMA1_STREAM7, DMA_NULL_PTR, NVIC_REQUEST_OK );
     Nvic_Set_PeriphIrq_Handler_IgnoreArg_irqHandler();
     Nvic_Set_PeriphIrq_Active_ExpectAndReturn( NVIC_PERIPH_IRQ_DMA1_STREAM7, NVIC_REQUEST_ERROR );
 
@@ -1013,7 +1013,7 @@ void Ut_Dma_Set_IrqEnable_ControlsInterruptBits( void )
  */
 void Ut_Dma_Set_IsrHandlers_RoundTrip( void )
 {
-    dma_IsrCallback callback = NULL;
+    dma_IsrCallback_t callback = DMA_NULL_PTR;
 
     TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Set_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, Ut_Dma_TransferCompleteCallback ) );
     TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Set_HalfTransferIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, Ut_Dma_HalfTransferCallback ) );
@@ -1026,7 +1026,7 @@ void Ut_Dma_Set_IsrHandlers_RoundTrip( void )
     TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Get_TransferErrorIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, &callback ) );
     TEST_ASSERT_EQUAL_PTR( Ut_Dma_TransferErrorCallback, callback );
 
-    TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Set_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, NULL ) );
+    TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Set_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, DMA_NULL_PTR ) );
     TEST_ASSERT_EQUAL( DMA_REQUEST_OK, Dma_Get_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_5, &callback ) );
     TEST_ASSERT_NULL( callback );
 }
@@ -1131,7 +1131,7 @@ void Ut_Dma_Isr_NoCallback_ClearsFlag( void )
 {
     nvic_IsrCallback_t isrHandler = Ut_Dma_Capture_IsrHandler( DMA_PERIPH_1, DMA_STREAM_0, NVIC_PERIPH_IRQ_DMA1_STREAM0 );
 
-    (void)Dma_Set_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, NULL );
+    (void)Dma_Set_TransferCompleteIsrHandler( DMA_PERIPH_1, DMA_STREAM_0, DMA_NULL_PTR );
 
     DMA1_Stream0->CR = DMA_SxCR_TCIE;
     DMA1->LISR       = DMA_LISR_TCIF0;
@@ -1213,7 +1213,7 @@ static void Ut_Dma_Expect_ClockState( rcc_PeriphId_t periphId, rcc_FunctionState
 
     reportedState = clockState;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( periphId, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( periphId, DMA_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &reportedState );
 }
@@ -1241,7 +1241,7 @@ static void Ut_Dma_Expect_ClockActivation( rcc_PeriphId_t periphId )
  */
 static nvic_IsrCallback_t Ut_Dma_Capture_IsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, nvic_PeriphIrqList_t irqId )
 {
-    Nvic_Set_PeriphIrq_Handler_ExpectAndReturn( irqId, NULL, NVIC_REQUEST_OK );
+    Nvic_Set_PeriphIrq_Handler_ExpectAndReturn( irqId, DMA_NULL_PTR, NVIC_REQUEST_OK );
     Nvic_Set_PeriphIrq_Handler_IgnoreArg_irqHandler();
     Nvic_Set_PeriphIrq_Handler_AddCallback( Ut_Dma_Nvic_HandlerCallback );
     Nvic_Set_PeriphIrq_Active_ExpectAndReturn( irqId, NVIC_REQUEST_OK );
