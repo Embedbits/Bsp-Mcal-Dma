@@ -115,9 +115,9 @@ typedef void (*dma_IsrHandler_t)( void );
 /** \brief Structure type used for storing Interrupt Status Routine (ISR) callback's */
 typedef struct
 {
-    dma_IsrCallback TransferCompleteCallback; /**< Transfer complete callback */
-    dma_IsrCallback HalfTransferCallback;     /**< Half transfer callback     */
-    dma_IsrCallback TransferErrorCallback;    /**< Transfer error callback    */
+    dma_IsrCallback_t TransferCompleteCallback; /**< Transfer complete callback */
+    dma_IsrCallback_t HalfTransferCallback;     /**< Half transfer callback     */
+    dma_IsrCallback_t TransferErrorCallback;    /**< Transfer error callback    */
 }   dma_IsrCallbacks_t;
 
 /** \brief Structure type used for storing channels configuration */
@@ -2090,10 +2090,10 @@ dma_RequestState_t Dma_Get_PeripheralRequest( dma_PeriphId_t dmaBus, dma_Channel
         dma_PeriphReqId_t       foundReq      = DMA_REQ_MEM2MEM;
         uint32_t                configuredVal = 0u;
 
-        for( uint32_t mapIdx = DMA_REQUEST_MAP_CNT; 0u < mapIdx; mapIdx-- )
+        for( uint32_t mapIdx = 0u; DMA_REQUEST_MAP_CNT > mapIdx; mapIdx++ )
         {
             /* Searched from the end - the first record of the value is kept */
-            const dma_RequestMap_t * const mapRecord = &dma_RequestMap[ mapIdx - 1u ];
+            const dma_RequestMap_t * const mapRecord = &dma_RequestMap[ ( DMA_REQUEST_MAP_CNT - 1u ) - mapIdx ];
 
             if( ( dmaBus     == mapRecord->DmaPeriphId ) &&
                 ( dmaChannel == mapRecord->DmaChannel  ) &&
@@ -2624,7 +2624,7 @@ dma_RequestState_t Dma_Set_TransferErrorIrqInactive( dma_PeriphId_t dmaBus, dma_
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2653,7 +2653,7 @@ dma_RequestState_t Dma_Set_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dm
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2683,7 +2683,7 @@ dma_RequestState_t Dma_Get_TransferCompleteIsrHandler( dma_PeriphId_t dmaBus, dm
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2712,7 +2712,7 @@ dma_RequestState_t Dma_Set_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_Ch
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2742,7 +2742,7 @@ dma_RequestState_t Dma_Get_HalfTransferIsrHandler( dma_PeriphId_t dmaBus, dma_Ch
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler )
+dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
@@ -2771,7 +2771,7 @@ dma_RequestState_t Dma_Set_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_C
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
-dma_RequestState_t Dma_Get_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler )
+dma_RequestState_t Dma_Get_TransferErrorIsrHandler( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler )
 {
     dma_RequestState_t retState = DMA_REQUEST_ERROR;
 
