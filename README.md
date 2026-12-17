@@ -136,9 +136,9 @@ typedef struct
     dma_DataCount_t     DataCount;
     dma_PeriphReqId_t   PeripheralReqId;
     dma_Priority_t      Priority;
-    dma_IsrCallback     TransferCompleteCallback;
-    dma_IsrCallback     HalfTransferCallback;
-    dma_IsrCallback     TransferErrorCallback;
+    dma_IsrCallback_t   TransferCompleteCallback;
+    dma_IsrCallback_t   HalfTransferCallback;
+    dma_IsrCallback_t   TransferErrorCallback;
 } dma_ConfigStruct_t;
 ```
 

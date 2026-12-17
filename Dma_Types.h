@@ -84,7 +84,7 @@ typedef enum
 }   dma_FlagState_t;
 
 
-typedef void ( *dma_IsrCallback )( void );
+typedef void ( *dma_IsrCallback_t )( void );
 
 
 /** Format used for peripheral address */
@@ -266,11 +266,11 @@ typedef struct
     dma_Priority_t      Priority;                  /**< Specifies the stream priority level.
                                                         This parameter can be a value of \ref dma_Priority_t */
 
-    dma_IsrCallback     TransferCompleteCallback;  /**< Pointer to user callback executed with transfer complete interrupt */
+    dma_IsrCallback_t   TransferCompleteCallback;  /**< Pointer to user callback executed with transfer complete interrupt */
 
-    dma_IsrCallback     HalfTransferCallback;      /**< Pointer to user callback executed with half transfer interrupt */
+    dma_IsrCallback_t   HalfTransferCallback;      /**< Pointer to user callback executed with half transfer interrupt */
 
-    dma_IsrCallback     TransferErrorCallback;     /**< Pointer to user callback executed with transfer error interrupt */
+    dma_IsrCallback_t   TransferErrorCallback;     /**< Pointer to user callback executed with transfer error interrupt */
 
 }   dma_ConfigStruct_t;
 
