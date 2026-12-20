@@ -73,8 +73,8 @@ dma_RequestState_t      Dma_Get_DataCount                   ( dma_PeriphId_t dma
 dma_RequestState_t      Dma_Set_PeripheralRequest           ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_PeriphReqId_t requestId );
 dma_RequestState_t      Dma_Get_PeripheralRequest           ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_PeriphReqId_t * const requestId );
 
-dma_RequestState_t      Dma_Set_Priority                    ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_Priority_t dataCount );
-dma_RequestState_t      Dma_Get_Priority                    ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_Priority_t * const dataCount );
+dma_RequestState_t      Dma_Set_Priority                    ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_Priority_t priority );
+dma_RequestState_t      Dma_Get_Priority                    ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_Priority_t * const priority );
 
 /*------------------------- Interrupts functionality -------------------------*/
 
@@ -90,14 +90,14 @@ dma_RequestState_t      Dma_Set_HalfTransferIrqInactive     ( dma_PeriphId_t dma
 dma_RequestState_t      Dma_Set_TransferErrorIrqActive      ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel );
 dma_RequestState_t      Dma_Set_TransferErrorIrqInactive    ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel );
 
-dma_RequestState_t      Dma_Set_TransferCompleteIsrHandler  ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler );
-dma_RequestState_t      Dma_Get_TransferCompleteIsrHandler  ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler );
+dma_RequestState_t      Dma_Set_TransferCompleteIsrHandler  ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler );
+dma_RequestState_t      Dma_Get_TransferCompleteIsrHandler  ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler );
 
-dma_RequestState_t      Dma_Set_HalfTransferIsrHandler      ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler );
-dma_RequestState_t      Dma_Get_HalfTransferIsrHandler      ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler );
+dma_RequestState_t      Dma_Set_HalfTransferIsrHandler      ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler );
+dma_RequestState_t      Dma_Get_HalfTransferIsrHandler      ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler );
 
-dma_RequestState_t      Dma_Set_TransferErrorIsrHandler     ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback irqHandler );
-dma_RequestState_t      Dma_Get_TransferErrorIsrHandler     ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback * const irqHandler );
+dma_RequestState_t      Dma_Set_TransferErrorIsrHandler     ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t irqHandler );
+dma_RequestState_t      Dma_Get_TransferErrorIsrHandler     ( dma_PeriphId_t dmaBus, dma_ChannelId_t dmaChannel, dma_IsrCallback_t * const irqHandler );
 
 #endif /* DMA1 */
 
